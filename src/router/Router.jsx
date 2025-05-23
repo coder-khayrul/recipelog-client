@@ -6,6 +6,7 @@ import MyRecipe from "../pages/MyRecipe";
 import ErrorPage from "../pages/ErrorPage";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
+import AddRecipe from "../pages/AddRecipe";
 //https://i.ibb.co/5XKK9t5h/recipe-1.png
 //https://i.ibb.co/fzMMwBfr/recipe-2.png
 //https://i.ibb.co/ZzfnMjNc/recipe-3.png
@@ -29,6 +30,10 @@ export const router = createBrowserRouter([
             {
                 path: "/register",
                 Component: Register
+            },
+            {
+                path: "/add-recipe",
+                Component: AddRecipe
             },
             {
                 path: "/all-recipe",

@@ -38,7 +38,7 @@ const Header = () => {
                 <Link to={"/login"}>
                 <Button btnText="Login" btnType="second"></Button>
                 </Link>
-                <Link>
+                <Link to={"/register"}>
                 <Button btnText="Register" btnType="primary"></Button>
                 </Link>
             </div>
