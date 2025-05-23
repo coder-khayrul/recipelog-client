@@ -8,7 +8,10 @@ const AddRecipe = () => {
         const form = e.target;
         const formData = new FormData(form);
         const recipeData = Object.fromEntries(formData.entries());
-console.log(recipeData)
+        const categoryOptions = ['breakfast', 'lunch', 'dinner', 'dessert', 'vegan'];
+        const categories = categoryOptions.filter(option => recipeData[option])
+        categoryOptions.forEach(option => delete recipeData[option]);
+        recipeData.categories = categories
         fetch("http://localhost:3000/recipes", {
             method: 'POST',
             headers: {
@@ -36,16 +39,16 @@ console.log(recipeData)
                             </div>
                         </div>
                         <div className='flex flex-col md:flex-row justify-between gap-6'>
-                             <div className='w-full md:w-1/2'>
+                            <div className='w-full md:w-1/2'>
                                 <label className="block text-third">Cuisine Type</label>
-                                <select name="cuisineType" defaultValue="Select Cuisine"  className='w-full px-4 py-4 rounded-lg bg-main-dark text-gray-200 placeholder-gray-400 mt-2 border border-main-dark focus:border-third focus:outline-none duration-700'>
-                                    <option  disabled={true} value="0">Select Cuisine</option>
+                                <select name="cuisineType" defaultValue="Select Cuisine" className='w-full px-4 py-4 rounded-lg bg-main-dark text-gray-200 placeholder-gray-400 mt-2 border border-main-dark focus:border-third focus:outline-none duration-700'>
+                                    <option disabled={true} value="0">Select Cuisine</option>
                                     <option value="Italian">Italian</option>
                                     <option value="Italian">Indian</option>
                                     <option value="Italian">Chinese</option>
                                     <option value="Italian">Others</option>
                                 </select>
-                            </div> 
+                            </div>
                             <div className='w-full md:w-1/2'>
                                 <label className="block text-third">Preparation Time</label>
                                 <input type="text" name="preparationTime" placeholder="Two hrs" className="w-full px-4 py-4 rounded-lg bg-main-dark text-gray-200 placeholder-gray-400 mt-2 border border-main-dark focus:border-third focus:outline-none duration-700" required />
@@ -81,33 +84,33 @@ console.log(recipeData)
                                     <span>Breakfast</span>
                                 </label>
                                 <label className="text-gray-200 text-[15px] flex gap-3 items-center cursor-pointer">
-                                     <input
+                                    <input
                                         type="checkbox"
-                                         name='lunch'
+                                        name='lunch'
                                         className="checkbox  bg-main-dark border-gray-500 checked:bg-third checked:text-white"
                                     />
                                     <span>Lunch</span>
                                 </label>
-                                 <label className="text-gray-200 text-[15px] flex gap-3 items-center cursor-pointer">
-                                     <input
+                                <label className="text-gray-200 text-[15px] flex gap-3 items-center cursor-pointer">
+                                    <input
                                         type="checkbox"
-                                         name='dinner'
+                                        name='dinner'
                                         className="checkbox  bg-main-dark border-gray-500 checked:bg-third checked:text-white"
                                     />
                                     <span>Dinner</span>
                                 </label>
-                                 <label className="text-gray-200 text-[15px] flex gap-3 items-center cursor-pointer">
-                                     <input
+                                <label className="text-gray-200 text-[15px] flex gap-3 items-center cursor-pointer">
+                                    <input
                                         type="checkbox"
-                                         name='dessert'
+                                        name='dessert'
                                         className="checkbox  bg-main-dark border-gray-500 checked:bg-third checked:text-white"
                                     />
                                     <span>Dessert</span>
                                 </label>
-                                 <label className="text-gray-200 text-[15px] flex gap-3 items-center cursor-pointer">
+                                <label className="text-gray-200 text-[15px] flex gap-3 items-center cursor-pointer">
                                     <input
                                         type="checkbox"
-                                         name='vegan'
+                                        name='vegan'
                                         className="checkbox  bg-main-dark border-gray-500 checked:bg-third checked:text-white"
                                     />
                                     <span>Vegan </span>
@@ -116,7 +119,11 @@ console.log(recipeData)
                         </div>
                         <div className="mt-4">
                             <label className="block text-third">Like Count</label>
-                            <input type="number" name="likeCount" defaultValue={0} disabled minLength="6" className="w-full px-4 py-4 rounded-lg bg-main-dark text-gray-200 placeholder-gray-400 mt-2 border border-main-dark focus:border-third focus:outline-none duration-700" required />
+                            <input type="number" name="likeCount" defaultValue={0} readonly
+                                readOnly
+                                value ="0"
+                                onFocus={(e) => e.target.blur()}
+                                minLength="6" className="w-full px-4 py-4 rounded-lg bg-main-dark text-gray-200 placeholder-gray-400 mt-2 border border-main-dark focus:border-third focus:outline-none duration-700" required />
                         </div>
                         <button type="submit" className="w-full block bg-third hover:bg-main-dark focus:bg-main-dark text-white font-semibold rounded-lg duration-700 cursor-pointer
               px-4 py-4 mt-6">Add Recipe</button>

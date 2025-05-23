@@ -37,6 +37,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/all-recipe",
+                loader: () => fetch("http://localhost:3000/recipes"),
                 Component: AllRecipe
             },
             {
