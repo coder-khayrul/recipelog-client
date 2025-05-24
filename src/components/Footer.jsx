@@ -12,7 +12,7 @@ const Footer = () => {
                     <div className="flex flex-col lg:flex-row items-center md:justify-between gap-8 mb-10">
                         <div className="w-full lg:w-3/12 flex flex-col items-center">
                             <a href="#" className="flex items-center">
-                                <img src="./image/recipe-log.png" className="" alt="FlowBite Logo" />
+                                <img src="./image/recipe-log.png"  alt="FlowBite Logo" />
                             </a>
                             <p className='text-sm text-gray-200 text-center lg:text-left'>Your go-to hub for delicious recipes, from breakfast to dinner — made by food lovers, for food lovers.</p>
                         </div>
