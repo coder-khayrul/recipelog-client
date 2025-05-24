@@ -1,6 +1,7 @@
 import React from 'react';
 import Container from '../ui/Container';
 import SectionHeader from '../ui/SectionHeader';
+import Swal from 'sweetalert2';
 
 const AddRecipe = () => {
     const handleAddRecipeForm = (e) => {
@@ -8,11 +9,24 @@ const AddRecipe = () => {
         const form = e.target;
         const formData = new FormData(form);
         const recipeData = Object.fromEntries(formData.entries());
+
+        //modify selected categories
         const categoryOptions = ['breakfast', 'lunch', 'dinner', 'dessert', 'vegan'];
         const categories = categoryOptions.filter(option => recipeData[option])
         categoryOptions.forEach(option => delete recipeData[option]);
         recipeData.categories = categories
-        fetch("http://localhost:3000/recipes", {
+
+        //modify ingredientsList
+        const ingredientList = recipeData.ingredients.split("\n").map(item => item.trim())
+        console.log(ingredientList);
+        recipeData.ingredients = ingredientList
+
+        //modify instructionsList
+        const instructionsList = recipeData.instructions.split("\n").map(item => item.trim())
+        console.log(instructionsList);
+        recipeData.instructions = instructionsList
+
+        fetch("https://recipe-book-app-server-phi.vercel.app/recipes", {
             method: 'POST',
             headers: {
                 "Content-Type": "application/json"
@@ -20,7 +34,22 @@ const AddRecipe = () => {
             body: JSON.stringify(recipeData)
         })
             .then(res => res.json())
-            .then(data => console.log("post data", data))
+            .then(data => {
+                console.log("post data", data)
+                Swal.fire({
+                    title: "Recipe Successfully Added!",
+                    icon: "success",
+                    draggable: true,
+                    background: "#102B2A",
+                    timer: 3000,
+                    color: "#fff",
+                    buttonsStyling: false,
+                    customClass: {
+                        confirmButton: 'popup-btn',
+                    }
+                });
+            }
+            )
     }
     return (
         <section className='bg-main-dark py-20'>
@@ -119,9 +148,9 @@ const AddRecipe = () => {
                         </div>
                         <div className="mt-4">
                             <label className="block text-third">Like Count</label>
-                            <input type="number" name="likeCount" defaultValue={0} readonly
+                            <input type="number" name="likeCount" defaultValue={0}
                                 readOnly
-                                value ="0"
+                                value="0"
                                 onFocus={(e) => e.target.blur()}
                                 minLength="6" className="w-full px-4 py-4 rounded-lg bg-main-dark text-gray-200 placeholder-gray-400 mt-2 border border-main-dark focus:border-third focus:outline-none duration-700" required />
                         </div>

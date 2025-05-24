@@ -24,6 +24,16 @@ a.active {
 .hero-overlay {
   background-color: color-mix(in oklab, var(--color-neutral) 70%, transparent);
 }
+.popup-btn{
+  background-color: #C09342;
+  color: white;
+  padding: 10px 20px ;
+  font-size: 16px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+
 
 .swiper-slide.swiper-slide-thumb-active>.themb-box {
   background-color: #102B2A;

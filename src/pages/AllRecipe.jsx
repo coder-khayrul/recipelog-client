@@ -6,7 +6,7 @@ import { useLoaderData } from 'react-router';
 
 const AllRecipe = () => {
     const allRecipes = useLoaderData();
-    console.log(allRecipes)
+
     return (
         <section className='bg-main-light py-20'>
             <Container>
@@ -15,10 +15,10 @@ const AllRecipe = () => {
                     </>}
                     subTitle={"All recipes"}
                 ></SectionHeader>
-                <div className='grid grid-cols-2 xm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-5'>
+                <div className='grid grid-cols-2 xm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 lg:gap-10'>
                     {
                         allRecipes.map(recipe => (
-                            <SingleRecipe recipe={recipe}></SingleRecipe>
+                            <SingleRecipe key={recipe._id} recipe={recipe}></SingleRecipe>
                         ))
                     }
                 </div>

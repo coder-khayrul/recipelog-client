@@ -7,12 +7,9 @@ import ErrorPage from "../pages/ErrorPage";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import AddRecipe from "../pages/AddRecipe";
-//https://i.ibb.co/5XKK9t5h/recipe-1.png
-//https://i.ibb.co/fzMMwBfr/recipe-2.png
-//https://i.ibb.co/ZzfnMjNc/recipe-3.png
-//https://i.ibb.co/k6V871NJ/recipe-4.png
-//https://i.ibb.co/6pqYNfx/recipe-5.png
-//https://i.ibb.co/2Rh9BqC/recipe-6.png
+import PrivateRoute from "./PrivateRoute";
+import RecipeDetails from "../pages/RecipeDetails";
+
 export const router = createBrowserRouter([
     {
         errorElement: <ErrorPage></ErrorPage>,
@@ -21,6 +18,7 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
+                loader: () => fetch("https://recipe-book-app-server-phi.vercel.app/recipes"),
                 Component: Home
             },
             {
@@ -33,16 +31,21 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/add-recipe",
-                Component: AddRecipe
+                element: <PrivateRoute><AddRecipe></AddRecipe></PrivateRoute>
             },
             {
                 path: "/all-recipe",
-                loader: () => fetch("http://localhost:3000/recipes"),
+                loader: () => fetch("https://recipe-book-app-server-phi.vercel.app/recipes"),
                 Component: AllRecipe
             },
             {
+                path: "/recipe-details",
+                element: <RecipeDetails></RecipeDetails>
+            },
+            {
                 path: "/my-recipe",
-                Component: MyRecipe
+                element: <PrivateRoute><MyRecipe></MyRecipe></PrivateRoute>
+
             }
         ]
     }

@@ -1,42 +1,60 @@
-import React from 'react';
+import React, { use } from 'react';
 import Container from '../ui/Container';
 import { FcGoogle } from 'react-icons/fc';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { GiHotMeal } from 'react-icons/gi';
 import { IoMdAlert } from 'react-icons/io';
+import { AuthContext } from '../context/AuthContext';
 
 const Login = () => {
-
+    const navigate = useNavigate()
+    const location = useLocation()
+    const { loginWithEmailPass, signInWithGoogle, setUser } = use(AuthContext)
     const handleSignInForm = (e) => {
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
         const userData = Object.fromEntries(formData.entries());
-        console.log(userData)
+        const email = userData.email
+        const password = userData.password
+
+        loginWithEmailPass(email, password)
+            .then(result => {
+                console.log(result.user)
+                setUser(result.user)
+                navigate(location?.state || "/")
+            })
+            .catch(error => console.warn(error.message))
     }
 
-const handleSignInWithGoogle = () => {
-    console.log("Login Successfully ");
-}
+    const handleSignInWithGoogle = () => {
+        signInWithGoogle()
+            .then(result => {
+                console.log(result.user)
+                setUser(result.user)
+                navigate(location?.state || "/")
+            })
+            .catch(error => console.warn(error.message))
+    }
 
     return (
-    
+
         <section className='py-20 bg-main-dark'>
             <Container>
                 <div className="flex flex-col md:flex-row items-center bg-main-light rounded-2xl overflow-hidden relative">
                     <img className='z-[1] drop-shadow-2xl w-140 absolute bottom-0 left-0 rotate-[40deg] translate-y-[45px] translate-x-[-95px]' src="./image/login-bg.png" alt="" />
                     <div className=" lg:block w-full md:w-1/2 p-6">
-                     <div className='flex items-center justify-center flex-col gap-3 backdrop-blur-md p-5 py-15  shadow-custom relative z-[999] rounded-2xl overflow-hidden'>
-                                <div className='flex items-center gap-2 text-third text-[14px] md:text-[16px] uppercase font-medium italic'>
-                                    <GiHotMeal size={26}/>
-                                    <span className=''>Login Now</span>
-                                    <GiHotMeal size={26}/>
-                                </div>
-                                <h1 className="text-[30px] md:text-[45px] font-bold leading-tight mb-3 text-center text-white">Welcome Back to Your <span className='text-third'>Kitchen Companion!</span></h1>
-                            <p className='text-[16px] font-normal text-gray-200   flex items-center gap-2'>
-                                <IoMdAlert className=' text-third md:text-white'  size={25}/>
-                                Enter the information you entered whlie registering</p>
+                        <div className='flex items-center justify-center flex-col gap-3 backdrop-blur-md p-5 py-15  shadow-custom relative z-[999] rounded-2xl overflow-hidden'>
+                            <div className='flex items-center gap-2 text-third text-[14px] md:text-[16px] uppercase font-medium italic'>
+                                <GiHotMeal size={26} />
+                                <span className=''>Login Now</span>
+                                <GiHotMeal size={26} />
                             </div>
+                            <h1 className="text-[30px] md:text-[45px] font-bold leading-tight mb-3 text-center text-white">Welcome Back to Your <span className='text-third'>Kitchen Companion!</span></h1>
+                            <p className='text-[16px] font-normal text-gray-200   flex items-center gap-2'>
+                                <IoMdAlert className=' text-third md:text-white' size={25} />
+                                Enter the information you entered whlie registering</p>
+                        </div>
                     </div>
                     <div className=" w-full md:w-1/2  px-6 lg:px-16 xl:px-12
         flex items-center justify-center min-h-screen relative z-9 backdrop-blur-lg md:backdrop-blur-[0px]">

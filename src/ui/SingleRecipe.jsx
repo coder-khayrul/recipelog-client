@@ -4,11 +4,11 @@ import { SlLike } from 'react-icons/sl';
 import { Link } from 'react-router';
 
 const SingleRecipe = ({ recipe }) => {
-    console.log(recipe);
+
     return (
         <div className='group bg-main-dark p-7 rounded-2xl mt-[100px] sm:mt-[120px] md:mt-[140px] '>
             <div className='w-[85%] mx-auto mt-[-100px] sm:mt-[-130px] md:mt-[-150px] mb-5'>
-                <img className='outline-2 outline-offset-4 outline-dashed outline-white rounded-full mx-auto' src="./image/recipe.png" alt="" />
+                <img className='outline-2 outline-offset-4 outline-dashed outline-white rounded-full mx-auto' src={recipe.image} alt="" />
             </div>
             <div className=''>
                 <h3 className='text-white group-hover:text-third duration-700 text-[18px] md:text-[24px] mb-3 md:mb-4 text-center'>{recipe.title}</h3>
@@ -25,7 +25,7 @@ const SingleRecipe = ({ recipe }) => {
                 <div className='flex gap-2 flex-wrap  mt-4'>
                         {
                             recipe.categories.map((category, index) =>
-                                <div key={index} className='px-3 py-1 bg-main-light rounded-[50px] text-gray-300 text-sm'>
+                                <div key={index} className='px-3 py-1 bg-main-light rounded-[50px] text-gray-300 text-sm capitalize'>
                                     {category}
                                 </div>
                             )
