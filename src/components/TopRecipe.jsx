@@ -16,7 +16,7 @@ const TopRecipe = ({ recipesData }) => {
                 ></SectionHeader>
                 <div className='grid grid-cols-2 xm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-5'>
                     {
-                        recipesData.map(recipe => <SingleRecipe recipe={recipe} />)
+                        recipesData.map(recipe => <SingleRecipe key={recipe._id} recipe={recipe} />)
                     }
                 </div>
                 <div className='flex items-center justify-center mt-15'>

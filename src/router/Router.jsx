@@ -39,11 +39,13 @@ export const router = createBrowserRouter([
                 Component: AllRecipe
             },
             {
-                path: "/recipe-details",
+                path: "/recipes/:id",
+                loader: ({params})=> fetch(`https://recipe-book-app-server-phi.vercel.app/recipes/${params.id}`),
                 element: <RecipeDetails></RecipeDetails>
             },
             {
-                path: "/my-recipe",
+                path: "/my-recipes/:email",
+                loader: ({params}) => fetch(`https://recipe-book-app-server-phi.vercel.app/my-recipes/${params.email}`),
                 element: <PrivateRoute><MyRecipe></MyRecipe></PrivateRoute>
 
             }

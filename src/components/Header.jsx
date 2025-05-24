@@ -24,7 +24,7 @@ const Header = () => {
     const navLinks = <>
         <li className='text-white'><NavLink to={"/"}>Home</NavLink></li>
         <li className='text-white'><NavLink to={"/all-recipe"}>All Recipe</NavLink></li>
-        <li className='text-white'><NavLink to={"/my-recipe"}>My Recipe</NavLink></li>
+        <li className='text-white'><NavLink to={`/my-recipes/${user && user.email}`}>My Recipe</NavLink></li>
     </>
 
     return (

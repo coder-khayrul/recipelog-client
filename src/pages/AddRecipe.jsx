@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { use } from 'react';
 import Container from '../ui/Container';
 import SectionHeader from '../ui/SectionHeader';
 import Swal from 'sweetalert2';
+import { AuthContext } from '../context/AuthContext';
 
 const AddRecipe = () => {
+    const {user} = use(AuthContext)
+    console.log(user.email)
     const handleAddRecipeForm = (e) => {
         e.preventDefault();
         const form = e.target;
@@ -25,6 +28,7 @@ const AddRecipe = () => {
         const instructionsList = recipeData.instructions.split("\n").map(item => item.trim())
         console.log(instructionsList);
         recipeData.instructions = instructionsList
+        recipeData.email = user.email
 
         fetch("https://recipe-book-app-server-phi.vercel.app/recipes", {
             method: 'POST',
