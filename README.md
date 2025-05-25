@@ -20,6 +20,6 @@ A full-featured recipe management web application where users can explore, add, 
 ---
 
 ## 🛠️ Tech Stack
--**Frontend**: React, React Router, Tailwind CSS / DaisyUI
--**Backend**: Nodejs, Express.js, and MongoDB
--**Authentication**: Firebase Authentication (Email/Password, Google OAuth)
+- **Frontend**: React, React Router, Tailwind CSS / DaisyUI
+- **Backend**: Nodejs, Express.js, and MongoDB
+- **Authentication**: Firebase Authentication (Email/Password, Google OAuth)

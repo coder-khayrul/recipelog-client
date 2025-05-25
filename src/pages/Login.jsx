@@ -20,7 +20,6 @@ const Login = () => {
 
         loginWithEmailPass(email, password)
             .then(result => {
-                console.log(result.user)
                 setUser(result.user)
                 navigate(location?.state || "/")
             })

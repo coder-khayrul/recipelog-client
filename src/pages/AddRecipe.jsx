@@ -6,7 +6,7 @@ import { AuthContext } from '../context/AuthContext';
 
 const AddRecipe = () => {
     const {user} = use(AuthContext)
-    console.log(user.email)
+
     const handleAddRecipeForm = (e) => {
         e.preventDefault();
         const form = e.target;
@@ -21,12 +21,11 @@ const AddRecipe = () => {
 
         //modify ingredientsList
         const ingredientList = recipeData.ingredients.split("\n").map(item => item.trim())
-        console.log(ingredientList);
         recipeData.ingredients = ingredientList
 
         //modify instructionsList
         const instructionsList = recipeData.instructions.split("\n").map(item => item.trim())
-        console.log(instructionsList);
+        
         recipeData.instructions = instructionsList
         recipeData.email = user.email
 

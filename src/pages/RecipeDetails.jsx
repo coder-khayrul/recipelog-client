@@ -5,7 +5,6 @@ import { useLoaderData } from 'react-router';
 
 const RecipeDetails = () => {
     const recipe = useLoaderData();
-    console.log(recipe)
     return (
         <section className='py-20 bg-main-dark'>
             <Container>

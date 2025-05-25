@@ -32,8 +32,16 @@ a.active {
   border-radius: 10px;
   font-weight: 500;
 }
+.marquee-main.marquee-child{
+  transition: .6s;
+}
+.marquee-main:hover .marquee-child{
 
-
+  -webkit-text-fill-color: #102B2A;
+  -webkit-text-stroke-color: #C09342;
+  -webkit-text-stroke-width: 1px;
+  transition: .6s;
+}
 
 .swiper-slide.swiper-slide-thumb-active>.themb-box {
   background-color: #102B2A;

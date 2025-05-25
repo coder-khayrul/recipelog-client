@@ -8,9 +8,8 @@ import { AuthContext } from '../context/AuthContext';
 const Register = () => {
     const navigate = useNavigate()
     const location = useLocation()
-    const { signUpWithEmailPass, setUser, user ,updateUserProfile} = use(AuthContext)
+    const { signUpWithEmailPass, setUser ,updateUserProfile} = use(AuthContext)
 
-    console.log(user)
 
     const handleSignInForm = (e) => {
         e.preventDefault();
@@ -25,7 +24,6 @@ const Register = () => {
         if (pattarn.test(password)) {
             signUpWithEmailPass(email, password)
                 .then(result => {
-                    console.log(result.user)
                     updateUserProfile({
                         displayName: name, photoURL: photoURL
                     })
@@ -34,7 +32,7 @@ const Register = () => {
                 })
                 .catch(error => console.warn(error.message))
         } else {
-            console.log("Need Valid Password")
+            console.warn("Need Valid Password")
         }
 
     }
