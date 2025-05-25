@@ -15,14 +15,15 @@ const RecipeInfo = ({recipe}) => {
             <h3 className='text-third text-[22px] md:text-[28px] xl:text-[35px] mb-3 '>{recipe.title}</h3>
             <div className='flex items-center gap-2'>
                 <span className='w-10 h-10 grid place-items-center rounded-full bg-main-dark text-third'><MdCategory size={20}></MdCategory></span>
-                <span className='text-gray-200 text-sm md:text-[16px]'>{recipe.cuisineType}</span>
+                <span className='text-gray-200 text-sm md:text-[16px]'>Cuisine: {recipe.cuisineType}</span>
             </div>
             <p className='flex items-center gap-2 text-gray-200'>
                 <span className='w-10 h-10 grid place-items-center rounded-full bg-main-dark text-third'><FaRegClock size={20}></FaRegClock></span>
 
-                <span>{recipe.preparationTime}</span>
+                <span>Preparation Time: {recipe.preparationTime}</span>
             </p>
-            <div className='flex gap-2 flex-wrap  mt-4'>
+            <h4 className='text-third text-[20px] mt-4'>Categories</h4>
+            <div className='flex gap-2 flex-wrap mt-1'>
                 {
                                    recipe.categories.map((category, index) =>
                                        <div key={index} className='px-5 py-2 bg-main-dark rounded-[50px] text-gray-300 text-sm capitalize'>

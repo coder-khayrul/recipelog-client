@@ -1,12 +1,25 @@
-# React + Vite
+****# 🍽️ Recipe Book
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-featured recipe management web application where users can explore, add, and manage delicious recipes. Built with authentication, protected routes, dynamic filtering, and interactive UI components.
 
-Currently, two official plugins are available:
+🔗 **Live Site:** [https://recipe-log.netlify.app/](https://recipe-log.netlify.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## 🚀 Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- 🔐 **Authentication System** – Users can register/login via email/password or Google. Protected routes for adding and managing recipes.
+- 📌 **Add & Manage Recipes** – Authenticated users can create, update, delete their own recipes. Recipes include cuisine type, ingredients, instructions, and categories.
+- 🧡 **Like System** – Recipes can be liked by other users. Like count updates dynamically and is restricted from liking own recipes.
+- 📊 **Top Recipes on Home Page** – Displays 6 recipes with the highest likes using MongoDB queries with `.sort()` and `.limit()`.
+- 🔍 **Filter Recipes by Cuisine** – A dynamic dropdown filter on the All Recipes page lets users filter by cuisine type.
+- 🌙 **Dark/Light Mode Toggle** – User can switch between dark and light themes on the home page.
+- 📱 **Responsive UI** – Optimized for all screen sizes using modern layout techniques.
+- ❌ **Custom 404 Page** – Unique food-themed not found page for unknown routes.
+
+---
+
+## 🛠️ Tech Stack
+-**Frontend**: React, React Router, Tailwind CSS / DaisyUI
+-**Backend**: Nodejs, Express.js, and MongoDB
+-**Authentication**: Firebase Authentication (Email/Password, Google OAuth)
