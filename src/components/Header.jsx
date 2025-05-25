@@ -28,7 +28,7 @@ const Header = () => {
     </>
 
     return (
-        <header className=' bg-main-light py-3'>
+        <header className=' bg-main-light py-3 border-b-2 border-b-main-dark'>
             <Container>
                 <div className="navbar justify-content-between">
                     <div className="navbar-start">

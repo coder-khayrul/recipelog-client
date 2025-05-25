@@ -5,7 +5,7 @@ import MemberCard from '../ui/MemberCard';
 
 const Team = () => {
     return (
-        <section className='bg-main-dark py-20'>
+        <section className='bg-main-light py-20'>
             <Container>
                 <SectionHeader title={"Meet Our Experts"} subTitle={"Our Community"}></SectionHeader>
                 <div className="grid gap-10  sm:grid-cols-2 lg:grid-cols-4">

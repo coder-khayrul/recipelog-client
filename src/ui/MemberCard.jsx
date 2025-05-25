@@ -6,11 +6,11 @@ const MemberCard = ({name,img,role,description,fb,ln,insta}) => {
         
             <div className="relative overflow-hidden transition duration-300 transform rounded-xl shadow-lg lg:hover:-translate-y-2 hover:shadow-2xl h-80">
                 <img
-                className='object-cover h-full'
+                className='object-cover h-full w-full'
                     src={img}
                     alt="Person"
                 />
-                <div className="absolute inset-0 flex flex-col justify-center px-5 py-4 text-center transition-opacity duration-300 bg-[#102B2A]  opacity-0 hover:opacity-100">
+                <div className="absolute inset-0 flex flex-col justify-center px-5 py-4 text-center transition-opacity duration-300 bg-main-dark  opacity-0 hover:opacity-100">
                     <p className="mb-1 text-[22px] font-bold text-third">
                         {name}
                     </p>

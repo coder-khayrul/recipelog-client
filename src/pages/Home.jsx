@@ -4,6 +4,7 @@ import TopRecipe from '../components/TopRecipe';
 import { useLoaderData } from 'react-router';
 import Team from '../components/Team';
 import HighlightsSlider from '../components/HighlightsSlider';
+import Featues from '../components/Featues';
 
 const Home = () => {
     const recipesData = useLoaderData()
@@ -12,6 +13,7 @@ const Home = () => {
             <Hero></Hero>
             <HighlightsSlider></HighlightsSlider>
             <TopRecipe recipesData={recipesData}></TopRecipe>
+            <Featues></Featues>
             <Team></Team>
         </>
     );

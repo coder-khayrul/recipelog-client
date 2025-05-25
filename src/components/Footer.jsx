@@ -6,7 +6,7 @@ const Footer = () => {
     return (
 
 
-        <footer className="bg-main-light">
+        <footer className="bg-main-light border-t-2 border-t-main-dark">
             <Container>
                 <div className="mx-auto w-full max-w-screen-xl pt-15">
                     <div className="flex flex-col lg:flex-row items-center md:justify-between gap-8 mb-10">
