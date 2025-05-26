@@ -9,6 +9,8 @@ import Register from "../pages/Register";
 import AddRecipe from "../pages/AddRecipe";
 import PrivateRoute from "./PrivateRoute";
 import RecipeDetails from "../pages/RecipeDetails";
+import Loader from "../pages/Loader";
+import { Suspense } from "react";
 
 export const router = createBrowserRouter([
     {
@@ -17,6 +19,7 @@ export const router = createBrowserRouter([
         Component: Root,
         children: [
             {
+                HydrateFallback: Loader,
                 index: true,
                 loader: () => fetch("https://recipe-book-app-server-phi.vercel.app/recipes"),
                 Component: Home
@@ -40,12 +43,13 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/recipes/:id",
-                loader: ({params})=> fetch(`https://recipe-book-app-server-phi.vercel.app/recipes/${params.id}`),
-                element: <RecipeDetails></RecipeDetails>
+                loader: ({ params }) => fetch(`https://recipe-book-app-server-phi.vercel.app/recipes/${params.id}`),
+                element:
+                        <PrivateRoute><RecipeDetails></RecipeDetails></PrivateRoute>
             },
             {
                 path: "/my-recipes/:email",
-                loader: ({params}) => fetch(`https://recipe-book-app-server-phi.vercel.app/my-recipes/${params.email}`),
+                loader: ({ params }) => fetch(`https://recipe-book-app-server-phi.vercel.app/my-recipes/${params.email}`),
                 element: <PrivateRoute><MyRecipe></MyRecipe></PrivateRoute>
 
             }

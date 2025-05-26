@@ -21,8 +21,8 @@ const RecipeDetails = () => {
                         <hr className=' border-third'/>
                             <ul className='mt-5 px-3  flex flex-col gap-2 list-disc pl-8'>
                                 {
-                                    recipe.instructions.map(item => (
-                                        <li className='text-gray-300 text-[15px]'>{item}</li>
+                                    recipe.instructions.map((item,index) => (
+                                        <li key={index} className='text-gray-300 text-[15px]'>{item}</li>
                                     ))
                                 }
                                 
@@ -33,8 +33,8 @@ const RecipeDetails = () => {
                         <hr className=' border-third'/>
                             <ol className='mt-5 flex flex-col gap-2 px-3 pl-8 list-decimal' >
                                 {
-                                    recipe.ingredients.map(item => (
-                                        <li className='text-gray-300 text-[15px]'>{item}</li>
+                                    recipe.ingredients.map((item,index) => (
+                                        <li key={index} className='text-gray-300 text-[15px]'>{item}</li>
                                     ))
                                 }
                             </ol>

@@ -8,13 +8,19 @@ import { MdCategory } from 'react-icons/md';
 import { FaRegClock } from 'react-icons/fa';
 import Swal from 'sweetalert2';
 import Button from '../ui/Button';
+import UpdateModal from '../components/UpdateModal';
 
 const MyRecipe = () => {
     const [recipes, setRecipes] = useState([])
+    const [currentRecipe, setCurrentRecipe] = useState([]);
     const myRecipes = useLoaderData()
+
+
     useEffect(() => {
         setRecipes(myRecipes);
     }, [myRecipes]);
+
+    //handle recipe delete
     const handleDeleteRecipe = (id) => {
         Swal.fire({
             title: "Are you sure?",
@@ -50,9 +56,64 @@ const MyRecipe = () => {
         });
 
     }
-    const handleUpdateRecipe = () => {
-        console.log("recipe updated!")
+
+    //handle update recipe
+    const handleUpdateForm = (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form)
+        const updateRecipe = Object.fromEntries(formData.entries())
+        console.log(updateRecipe)
+
+        //modify ingredientsList
+        const ingredientList = updateRecipe.ingredients.split("\n").map(item => item.trim())
+        updateRecipe.ingredients = ingredientList
+
+        //modify instructionsList
+        const instructionsList = updateRecipe.instructions.split("\n").map(item => item.trim())
+
+        updateRecipe.instructions = instructionsList
+
+        fetch(`https://recipe-book-app-server-phi.vercel.app/recipes/${currentRecipe._id}`, {
+            method: 'PUT',
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(updateRecipe)
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.modifiedCount) {
+                    Swal.fire({
+                        title: "Recipe Updated Successfully!",
+                        icon: "success",
+                        draggable: true,
+                        background: "#102B2A",
+                        color: "#fff",
+                        buttonsStyling: false,
+                        customClass: {
+                            confirmButton: 'popup-btn',
+                        }
+                    });
+                }
+
+            }
+            )
     }
+
+    const handleUpdateRecipe = (id) => {
+        const modal = document.getElementById('my_modal_3');
+        if (modal) {
+            modal.showModal();
+        }
+        const currRecipe = recipes.find(recipe => recipe._id === id);
+        setCurrentRecipe(currRecipe)
+
+    };
+
+
+    console.log(recipes)
+
     return (
         <section className='py-20 bg-main-light'>
             <Container>
@@ -62,7 +123,7 @@ const MyRecipe = () => {
                         <div className='flex flex-col gap-8'>
 
                             {
-                                recipes.map(recipe => (
+                                recipes?.map(recipe => (
                                     <div key={recipe._id} className='group bg-main-dark p-7 rounded-2xl flex flex-col md:flex-row items-center-safe gap-5'>
                                         <div className='w-full md:w-4/12 mx-auto p-5'>
                                             <img className='outline-2 outline-offset-4 outline-dashed outline-white rounded-full mx-auto' src={recipe.image} alt="" />
@@ -86,7 +147,8 @@ const MyRecipe = () => {
                                             </p>
                                             <div className='flex gap-2 flex-wrap  mt-4'>
                                                 {
-                                                    recipe.categories.map((category, index) =>
+
+                                                    recipe?.categories?.map((category, index) =>
                                                         <div key={index} className='px-3 py-1 bg-main-light rounded-[50px] text-gray-300 text-sm capitalize'>
                                                             {category}
                                                         </div>
@@ -99,11 +161,10 @@ const MyRecipe = () => {
                                                     <hr className=' border-third' />
                                                     <ul className='mt-5 px-3  flex flex-col gap-2 list-disc pl-8'>
                                                         {
-                                                            recipe.instructions.map((item, index) => (
+                                                            recipe?.instructions?.map((item, index) => (
                                                                 <li key={index} className='text-gray-300 text-[15px]'>{item}</li>
                                                             ))
                                                         }
-
                                                     </ul>
                                                 </div>
                                                 <div className='bg-main-light rounded-2xl p-5 w-full md:w-1/2'>
@@ -111,7 +172,7 @@ const MyRecipe = () => {
                                                     <hr className=' border-third' />
                                                     <ol className='mt-5 flex flex-col gap-2 px-3 pl-8 list-decimal' >
                                                         {
-                                                            recipe.ingredients.map((item, index) => (
+                                                            recipe?.ingredients?.map((item, index) => (
                                                                 <li key={index} className='text-gray-300 text-[15px]'>{item}</li>
                                                             ))
                                                         }
@@ -120,7 +181,7 @@ const MyRecipe = () => {
 
                                             </div>
                                             <div className='flex gap-5'>
-                                                <button onClick={handleUpdateRecipe} className='py-2 px-4 md:py-4 md:px-7 cursor-pointer  rounded-[50px] text-[14px] md:text-[17px] font-medium  border border-transparent   duration-700 bg-main-light text-white hover:border-third hover:text-white hover:bg-third w-full mt-4 md:mt-7'>Update</button>
+                                                <button onClick={() => handleUpdateRecipe(recipe._id)} className='py-2 px-4 md:py-4 md:px-7 cursor-pointer  rounded-[50px] text-[14px] md:text-[17px] font-medium  border border-transparent   duration-700 bg-main-light text-white hover:border-third hover:text-white hover:bg-third w-full mt-4 md:mt-7'>Update</button>
                                                 <button onClick={() => handleDeleteRecipe(recipe._id)} className='py-2 px-4 md:py-4 md:px-7 cursor-pointer  rounded-[50px] text-[14px] md:text-[17px] font-medium  border border-transparent   duration-700 bg-third text-white hover:border-third hover:text-third hover:bg-main-dark w-full mt-4 md:mt-7'>Delete</button>
                                             </div>
                                         </div>
@@ -138,6 +199,9 @@ const MyRecipe = () => {
                     </div>
                 }
             </Container>
+            <dialog id="my_modal_3" className="modal !z-[1]">
+                <UpdateModal handleUpdateForm={handleUpdateForm} currentRecipe={currentRecipe}></UpdateModal>
+            </dialog>
         </section>
     );
 };

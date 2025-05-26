@@ -16,7 +16,6 @@ const AddRecipe = () => {
         //modify selected categories
         const categoryOptions = ['breakfast', 'lunch', 'dinner', 'dessert', 'vegan'];
         const categories = categoryOptions.filter(option => recipeData[option])
-        categoryOptions.forEach(option => delete recipeData[option]);
         recipeData.categories = categories
 
         //modify ingredientsList
