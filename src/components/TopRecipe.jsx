@@ -21,7 +21,7 @@ const TopRecipe = ({ recipesData }) => {
                     </>}
                     subTitle={"Top Recipes"}
                 ></SectionHeader>
-                <div className='grid grid-cols-2 xm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-5'>
+                <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-5'>
                     {
                         sortedRecipes.map(recipe => <SingleRecipe key={recipe._id} recipe={recipe} />)
                     }
