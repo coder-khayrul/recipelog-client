@@ -1,5 +1,6 @@
 import React from 'react';
 import Container from '../ui/Container';
+import { Typewriter } from 'react-simple-typewriter';
 
 const Featues = () => {
     return (
@@ -8,12 +9,23 @@ const Featues = () => {
                 <div className='grid gap-10 lg:grid-cols-2'>
                     <div className="flex flex-col justify-center">
                         <div className="max-w-xl mb-8">
-                            <h2 className="max-w-lg mb-6 font-sans text-3xl font-bold tracking-tight text-gray-200 sm:text-4xl  leading-[3.2rem]">
-                                Explore the Stories Behind 
-                                <span className="inline-block text-third">
-                                    Every Recipe
+                            <h1 className='max-w-lg mb-6 font-sans text-3xl font-bold tracking-tight text-gray-200 sm:text-4xl  leading-[3.2rem]'>
+                                <span style={{ fontWeight: 'normal' }}>
+                                    Stories Behind Every Recipe Start With{' '}
                                 </span>
-                            </h2>
+                                <span style={{ color: '#C09342', fontWeight: 'bold' }}>
+                                    <Typewriter
+                                        words={['Explore', 'Discover', 'Savor', 'Share']}
+                                        loop={0}
+                                        cursor
+                                        cursorStyle='_'
+                                        typeSpeed={70}
+                                        deleteSpeed={50}
+                                        delaySpeed={1000}
+                                    />
+                                </span>
+                            </h1>
+
                             <p className="text-base text-gray-300 md:text-[15px]">
                                 Discover handpicked recipes passed down through generations. Each dish tells a story of flavor, love, and cultural heritage.
                             </p>

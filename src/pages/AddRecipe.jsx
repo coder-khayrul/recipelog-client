@@ -75,9 +75,9 @@ const AddRecipe = () => {
                                 <select name="cuisineType" defaultValue="Select Cuisine" className='w-full px-4 py-4 rounded-lg bg-main-dark text-gray-200 placeholder-gray-400 mt-2 border border-main-dark focus:border-third focus:outline-none duration-700'>
                                     <option disabled={true} value="0">Select Cuisine</option>
                                     <option value="Italian">Italian</option>
-                                    <option value="Italian">Indian</option>
-                                    <option value="Italian">Chinese</option>
-                                    <option value="Italian">Others</option>
+                                    <option value="Indian">Indian</option>
+                                    <option value="Chinese">Chinese</option>
+                                    <option value="Others">Others</option>
                                 </select>
                             </div>
                             <div className='w-full md:w-1/2'>
