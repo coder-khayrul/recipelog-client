@@ -1,32 +1,42 @@
-import React, { useState } from 'react';
+import React, { use, useState } from 'react';
 import Container from '../ui/Container';
 import RecipeInfo from '../components/RecipeInfo';
 import { useLoaderData } from 'react-router';
-import { Bounce} from 'react-awesome-reveal';
+import { Bounce } from 'react-awesome-reveal';
+import { AuthContext } from '../context/AuthContext';
+import Swal from 'sweetalert2';
 
 const RecipeDetails = () => {
     const recipe = useLoaderData();
-
+    const { user } = use(AuthContext)
     const [likeCount, setLikeCount] = useState(recipe.likeCount ? parseInt(recipe.likeCount) : 0);
 
     const handleLikeCount = () => {
+        if (recipe.email !== user.email) {
+            setLikeCount(prevCount => prevCount + 1);
 
-        setLikeCount(prevCount => prevCount + 1);
-
-        fetch(`https://recipe-book-app-server-phi.vercel.app/recipes/${recipe._id}`, {
-            method: "PATCH",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                likeCount: likeCount + 1
+            fetch(`https://recipe-book-app-server-phi.vercel.app/recipes/${recipe._id}`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    likeCount: likeCount + 1
+                })
             })
-        })
-            .then(res => res.json())
-            .then(data => {
-                console.log(data)
-            })
-
+                .then(res => res.json())
+                .then(data => {
+                    console.log(data)
+                })
+        } else {
+            Swal.fire({
+                title: "Hand's UP! Cheating Cheating!",
+                text: `"${recipe.title}" is your recipe. so you might not able to like this.`,
+                icon: "question",
+                background: "#102B2A",
+                color: "#fff",
+            });
+        }
     }
 
 

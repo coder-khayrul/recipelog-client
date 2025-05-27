@@ -38,17 +38,20 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/all-recipe",
+                 HydrateFallback: Loader,
                 loader: () => fetch("https://recipe-book-app-server-phi.vercel.app/recipes"),
                 Component: AllRecipe
             },
             {
                 path: "/recipes/:id",
+                 HydrateFallback: Loader,
                 loader: ({ params }) => fetch(`https://recipe-book-app-server-phi.vercel.app/recipes/${params.id}`),
                 element:
                         <PrivateRoute><RecipeDetails></RecipeDetails></PrivateRoute>
             },
             {
                 path: "/my-recipes/:email",
+                 HydrateFallback: Loader,
                 loader: ({ params }) => fetch(`https://recipe-book-app-server-phi.vercel.app/my-recipes/${params.email}`),
                 element: <PrivateRoute><MyRecipe></MyRecipe></PrivateRoute>
 
