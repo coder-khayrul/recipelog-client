@@ -2,14 +2,25 @@ import React from 'react';
 import { FaRegClock } from 'react-icons/fa';
 import { MdCategory } from 'react-icons/md';
 import { SlLike } from 'react-icons/sl';
+import { BiSolidLike } from "react-icons/bi";
+import { Bounce } from 'react-awesome-reveal';
 
-const RecipeInfo = ({recipe}) => {
+const RecipeInfo = ({ recipe,handleLikeCount,likeCount }) => {
+
     return (
         <div className='bg-main-light rounded-2xl p-5 w-full md:w-1/2 flex flex-col gap-3'>
             <div className='flex justify-end'>
-                <div className='flex items-center gap-2 px-8 py-4 rounded-[50px] bg-main-dark text-white text-sm'>
-                    <SlLike size={20} color='#C09342' />
-                    <span>{recipe.likeCount}</span>
+                <div onClick={handleLikeCount} className='flex items-center gap-2 px-8 py-4 rounded-[50px] bg-main-dark text-white text-sm cursor-pointer'>
+                    {
+                        likeCount > 0 ?
+                            <Bounce>
+                                <BiSolidLike size={25} color='#C09342'></BiSolidLike>
+
+                            </Bounce>
+                            :
+                            <SlLike size={25} color='#C09342' />
+                    }
+                    <span className='text-[18px]'>{likeCount}</span>
                 </div>
             </div>
             <h3 className='text-third text-[22px] md:text-[28px] xl:text-[35px] mb-3 '>{recipe.title}</h3>
@@ -25,12 +36,12 @@ const RecipeInfo = ({recipe}) => {
             <h4 className='text-third text-[20px] mt-4'>Categories</h4>
             <div className='flex gap-2 flex-wrap mt-1'>
                 {
-                                   recipe.categories.map((category, index) =>
-                                       <div key={index} className='px-5 py-2 bg-main-dark rounded-[50px] text-gray-300 text-sm capitalize'>
-                                           {category}
-                                       </div>
-                                   )
-                               }
+                    recipe.categories.map((category, index) =>
+                        <div key={index} className='px-5 py-2 bg-main-dark rounded-[50px] text-gray-300 text-sm capitalize'>
+                            {category}
+                        </div>
+                    )
+                }
             </div>
         </div>
     );

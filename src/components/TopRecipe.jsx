@@ -6,6 +6,13 @@ import Button from '../ui/Button';
 import { Link } from 'react-router';
 
 const TopRecipe = ({ recipesData }) => {
+
+    const TopRecipes = recipesData.filter(recipe => recipe.likeCount >0)
+    console.log(TopRecipes)
+    const sortedRecipes = TopRecipes.sort((a,b) =>b.likeCount-a.likeCount).slice(0,6);
+    console.log(sortedRecipes)
+
+
     return (
         <section className='bg-main-light py-20'>
             <Container>
@@ -16,7 +23,7 @@ const TopRecipe = ({ recipesData }) => {
                 ></SectionHeader>
                 <div className='grid grid-cols-2 xm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-5'>
                     {
-                        recipesData.map(recipe => <SingleRecipe key={recipe._id} recipe={recipe} />)
+                        sortedRecipes.map(recipe => <SingleRecipe key={recipe._id} recipe={recipe} />)
                     }
                 </div>
                 <div className='flex items-center justify-center mt-15'>
