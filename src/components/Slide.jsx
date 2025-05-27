@@ -20,7 +20,7 @@ const Slide = ({ content }) => {
           </JackInTheBox>
           
           <Zoom >
-            <h1 className="mb-6 text-[30px] md:text-[37px] lg:text-[50px] font-bold capitalize leading-[2.5rem] md:leading-[4rem] ">{content.title}</h1>
+            <h1 className="mb-6 text-[30px] md:text-[37px] lg:text-[50px] font-bold capitalize leading-[2.5rem] md:leading-[4rem] text-white">{content.title}</h1>
           </Zoom>
           <Fade delay={1000} className="mb-8 w-[80%] text-center mx-auto text-[#bdbdbd]">
               {content.description}

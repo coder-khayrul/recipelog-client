@@ -23,7 +23,7 @@ const RecipeInfo = ({ recipe,handleLikeCount,likeCount }) => {
                     <span className='text-[18px]'>{likeCount}</span>
                 </div>
             </div>
-            <h3 className='text-third text-[22px] md:text-[28px] xl:text-[35px] mb-3 '>{recipe.title}</h3>
+            <h3 className='text-third text-[22px] md:text-[28px] xl:text-[35px] mb-3 text-gray-200'>{recipe.title}</h3>
             <div className='flex items-center gap-2'>
                 <span className='w-10 h-10 grid place-items-center rounded-full bg-main-dark text-third'><MdCategory size={20}></MdCategory></span>
                 <span className='text-gray-200 text-sm md:text-[16px]'>Cuisine: {recipe.cuisineType}</span>
