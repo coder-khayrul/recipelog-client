@@ -8,9 +8,9 @@ import { Link } from 'react-router';
 const TopRecipe = ({ recipesData }) => {
 
     const TopRecipes = recipesData.filter(recipe => recipe.likeCount >0)
-    console.log(TopRecipes)
+
     const sortedRecipes = TopRecipes.sort((a,b) =>b.likeCount-a.likeCount).slice(0,6);
-    console.log(sortedRecipes)
+
 
 
     return (

@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { AuthContext } from '../context/AuthContext';
-import { Link, useLoaderData } from 'react-router';
+import { Link, Navigate, useLoaderData, useParams } from 'react-router';
 import Container from '../ui/Container';
 import SectionHeader from '../ui/SectionHeader';
 import { SlLike } from 'react-icons/sl';
@@ -14,12 +14,17 @@ const MyRecipe = () => {
     const [recipes, setRecipes] = useState([])
     const [currentRecipe, setCurrentRecipe] = useState([]);
     const myRecipes = useLoaderData()
-
-
-    useEffect(() => {
+    const {user} = use(AuthContext)
+    const {email} = useParams()
+      useEffect(() => {
         setRecipes(myRecipes);
     }, [myRecipes]);
 
+    if(user.email !== email){
+        return <Navigate to={"/error"}></Navigate>
+    }
+
+  
     //handle recipe delete
     const handleDeleteRecipe = (id) => {
         Swal.fire({
@@ -112,7 +117,7 @@ const MyRecipe = () => {
     };
 
 
-    console.log(recipes)
+
 
     return (
         <section className='py-20 bg-main-light'>

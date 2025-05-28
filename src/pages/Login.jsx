@@ -1,4 +1,4 @@
-import React, { use } from 'react';
+import React, { use, useState } from 'react';
 import Container from '../ui/Container';
 import { FcGoogle } from 'react-icons/fc';
 import { Link, useLocation, useNavigate } from 'react-router';
@@ -9,8 +9,10 @@ import { AuthContext } from '../context/AuthContext';
 const Login = () => {
     const navigate = useNavigate()
     const location = useLocation()
+    const [error, setError] = useState("");
     const { loginWithEmailPass, signInWithGoogle, setUser } = use(AuthContext)
     const handleSignInForm = (e) => {
+        setError("")
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
@@ -23,17 +25,18 @@ const Login = () => {
                 setUser(result.user)
                 navigate(location?.state || "/")
             })
-            .catch(error => console.warn(error.message))
+            .catch(error => setError(error.message))
     }
 
     const handleSignInWithGoogle = () => {
+        setError("")
         signInWithGoogle()
             .then(result => {
                 console.log(result.user)
                 setUser(result.user)
                 navigate(location?.state || "/")
             })
-            .catch(error => console.warn(error.message))
+            .catch(error => setError(error.message))
     }
 
     return (
@@ -72,6 +75,9 @@ const Login = () => {
                                 <div className="text-right mt-2">
                                     <a href="#" className="text-sm font-semibold text-gray-200 hover:text-third focus:text-third">Forgot Password?</a>
                                 </div>
+                                {
+                                    error && <p className='text-sm text-warning bg-main-dark border px-2 py-1 rounded-md border-third'>{error}</p>
+                                }
                                 <button type="submit" className="w-full block bg-third hover:bg-main-dark focus:bg-main-dark text-white font-semibold rounded-lg duration-700 cursor-pointer
               px-4 py-4 mt-6">Log In</button>
                             </form>
