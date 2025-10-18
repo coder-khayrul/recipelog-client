@@ -1,4 +1,4 @@
-****# 🍽️ Recipe Book
+## Recipe-Log
 
 A full-featured recipe management web application where users can explore, add, and manage delicious recipes. Built with authentication, protected routes, dynamic filtering, and interactive UI components.
 
